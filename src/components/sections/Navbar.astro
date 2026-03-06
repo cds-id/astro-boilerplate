@@ -1,0 +1,73 @@
+---
+import { t, getLocaleFromUrl, getLocalePath } from "@/i18n/translations";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+
+const locale = getLocaleFromUrl(Astro.url);
+const navLinks = [
+  { href: getLocalePath("/", locale), label: t("nav.home", locale) },
+  { href: getLocalePath("/about/", locale), label: t("nav.about", locale) },
+  { href: getLocalePath("/contact/", locale), label: t("nav.contact", locale) },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href={getLocalePath("/", locale)} class="text-xl font-bold text-primary">
+      KCA
+    </a>
+
+    <button
+      id="mobile-menu-btn"
+      class="sm:hidden p-2 text-muted hover:text-secondary transition-colors"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <div class="hidden sm:flex items-center gap-8">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-muted hover:text-primary transition-colors"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <LanguageSwitcher />
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden sm:hidden border-t border-gray-100 bg-white">
+    <div class="px-4 py-3 space-y-2">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="block text-sm font-medium text-muted hover:text-primary transition-colors py-2"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="py-2">
+        <LanguageSwitcher />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
+  });
+</script>
