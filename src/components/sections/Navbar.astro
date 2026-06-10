@@ -10,8 +10,12 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<header
+  class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100"
+>
+  <nav
+    class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+  >
     <a href={getLocalePath("/", locale)} class="text-xl font-bold text-primary">
       KCA
     </a>
@@ -21,7 +25,12 @@ const navLinks = [
       class="sm:hidden p-2 text-muted hover:text-secondary transition-colors"
       aria-label="Toggle menu"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -45,7 +54,10 @@ const navLinks = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden sm:hidden border-t border-gray-100 bg-white">
+  <div
+    id="mobile-menu"
+    class="hidden sm:hidden border-t border-gray-100 bg-white"
+  >
     <div class="px-4 py-3 space-y-2">
       {
         navLinks.map((link) => (

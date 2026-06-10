@@ -1,0 +1,35 @@
+---
+export const prerender = false;
+
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const { slug } = Astro.params;
+const docs = await getCollection("docs");
+const entry = docs.find((d) => d.id === slug);
+
+if (!entry) return Astro.redirect("/404/");
+
+// Agents that prefer markdown get the raw source.
+if (Astro.locals.prefersMarkdown) {
+  return new Response(entry.body ?? "", {
+    status: 200,
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
+    },
+  });
+}
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  type="article"
+>
+  <article class="prose mx-auto max-w-3xl px-4 py-16">
+    <Content />
+  </article>
+</BaseLayout>

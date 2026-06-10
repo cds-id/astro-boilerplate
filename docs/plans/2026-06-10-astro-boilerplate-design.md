@@ -20,15 +20,15 @@ Turn the current Astro starter into a production-grade boilerplate with:
 
 ## Decisions (locked)
 
-| # | Decision | Choice |
-|---|----------|--------|
-| 1 | Component strategy | Own component system, shadcn-inspired (cva + cn), Astro-native |
-| 2 | Authoring convention | `.astro`-first + `cva`; React island only when interactive |
-| 3 | Content source | Hybrid: marketing pages stay `.astro`; content collection for docs/blog |
-| 4 | Rendering | SSR (`output: "server"`) + per-page `prerender = true` for marketing |
-| 5 | Adapter | `@astrojs/node` (^10.0.4), standalone — portable |
-| 6 | Client fetch/state | `nanostores` + `@nanostores/react` + `@nanostores/query` |
-| 7 | Tailwind | v4 kept (`tailwindcss` + `@tailwindcss/vite`) |
+| #   | Decision             | Choice                                                                  |
+| --- | -------------------- | ----------------------------------------------------------------------- |
+| 1   | Component strategy   | Own component system, shadcn-inspired (cva + cn), Astro-native          |
+| 2   | Authoring convention | `.astro`-first + `cva`; React island only when interactive              |
+| 3   | Content source       | Hybrid: marketing pages stay `.astro`; content collection for docs/blog |
+| 4   | Rendering            | SSR (`output: "server"`) + per-page `prerender = true` for marketing    |
+| 5   | Adapter              | `@astrojs/node` (^10.0.4), standalone — portable                        |
+| 6   | Client fetch/state   | `nanostores` + `@nanostores/react` + `@nanostores/query`                |
+| 7   | Tailwind             | v4 kept (`tailwindcss` + `@tailwindcss/vite`)                           |
 
 ## Section 1 — Architecture & Folder Structure
 
@@ -67,6 +67,7 @@ README.md
 ```
 
 Separation of concerns:
+
 - `ui/` — pure presentational, variant-driven, no stores/fetches
 - `sections/` — compose `ui/` primitives, own layout
 - `islands/` — only thing that ships JS; isolated, explicitly hydrated
@@ -93,29 +94,39 @@ Primitive rule — `.astro` first. Variants via `cva`. `Button.astro` example:
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const button = cva("inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:opacity-50", {
-  variants: {
-    variant: {
-      primary: "bg-primary text-white hover:bg-primary-dark",
-      secondary: "border-2 border-primary text-primary hover:bg-primary hover:text-white",
-      ghost: "text-primary hover:bg-primary/10",
+const button = cva(
+  "inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-white hover:bg-primary-dark",
+        secondary:
+          "border-2 border-primary text-primary hover:bg-primary hover:text-white",
+        ghost: "text-primary hover:bg-primary/10",
+      },
+      size: {
+        sm: "h-9 px-3 text-sm",
+        md: "h-11 px-6 text-sm",
+        lg: "h-12 px-8 text-base",
+      },
     },
-    size: { sm: "h-9 px-3 text-sm", md: "h-11 px-6 text-sm", lg: "h-12 px-8 text-base" },
+    defaultVariants: { variant: "primary", size: "md" },
   },
-  defaultVariants: { variant: "primary", size: "md" },
-});
+);
 
 type Props = VariantProps<typeof button> & { href?: string; class?: string };
 const { variant, size, href, class: className, ...rest } = Astro.props;
 const cls = cn(button({ variant, size }), className);
 const Tag = href ? "a" : "button";
 ---
+
 <Tag class={cls} href={href} {...rest}><slot /></Tag>
 ```
 
 Zero JS shipped. Same `cva` def (place shared ones in `lib/variants/`) reused by a React island when interactivity needed.
 
 Rules enforced:
+
 - primitives never import stores or fetch
 - `class` prop merged through `cn()` last (override-friendly)
 - no inline class soup — all variants in `cva`
@@ -160,13 +171,20 @@ export default function PostList() {
   const { data, loading, error } = useStore($posts);
   if (loading) return <Skeleton />;
   if (error) return <ErrorState message={error.message} />;
-  return <ul>{data?.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;
+  return (
+    <ul>
+      {data?.map((p) => (
+        <li key={p.id}>{p.title}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 
 Hydrate: `<PostList client:visible />`.
 
 Rules:
+
 - only `islands/` ship JS; prefer `client:visible` / `client:idle` over `client:load`
 - islands read data ONLY from stores, never inline fetch
 - every fetcher handles loading/error
@@ -182,7 +200,11 @@ import { glob } from "astro/loaders";
 
 const docs = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/docs" }),
-  schema: z.object({ title: z.string(), description: z.string(), order: z.number().default(0) }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number().default(0),
+  }),
 });
 export const collections = { docs };
 ```
@@ -237,6 +259,7 @@ Green audit tooling: add a Lighthouse CI (or `@lhci/cli`) script `npm run audit`
 - Astro 5.18 + React 19 + `@astrojs/react@4.4.2` aligned. No peer issues.
 
 Add (latest, 2026):
+
 - `@astrojs/node@^10.0.4`
 - `nanostores@^1`, `@nanostores/react@^1.1.0`, `@nanostores/query` (latest)
 - `class-variance-authority` (latest), `tailwind-merge@^3.6.0`, `clsx@^2.1.1`

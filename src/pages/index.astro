@@ -1,6 +1,9 @@
 ---
+export const prerender = true;
+
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/sections/Hero";
+import Showcase from "@/components/sections/Showcase.astro";
 import { t, getLocaleFromUrl, getLocalePath } from "@/i18n/translations";
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -15,4 +18,5 @@ const locale = getLocaleFromUrl(Astro.url);
     ctaSecondaryText={t("hero.cta.secondary", locale)}
     aboutHref={getLocalePath("/about/", locale)}
   />
+  <Showcase />
 </BaseLayout>

@@ -1,0 +1,8 @@
+# @cds/astro-starter
+
+> Astro SSR boilerplate with reusable components and markdown content negotiation.
+
+## Docs
+
+- [Getting Started](http://localhost:4321/docs/getting-started/): Set up and run the @cds/astro-starter boilerplate.
+- [Components](http://localhost:4321/docs/components/): How to build and use the component system.

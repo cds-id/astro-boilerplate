@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import Button from "@/components/ui/Button";
+import Button from "@/components/ui/button";
 
 interface HeroProps {
   title: string;

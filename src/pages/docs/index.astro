@@ -1,0 +1,31 @@
+---
+export const prerender = false;
+
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const docs = (await getCollection("docs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="Docs" description="Documentation index">
+  <section class="mx-auto max-w-3xl px-4 py-16">
+    <h1 class="text-3xl font-extrabold text-secondary">Documentation</h1>
+    <ul class="mt-8 space-y-3">
+      {
+        docs.map((doc) => (
+          <li>
+            <a
+              href={`/docs/${doc.id}/`}
+              class="text-lg font-semibold text-primary hover:underline"
+            >
+              {doc.data.title}
+            </a>
+            <p class="text-sm text-muted">{doc.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
