@@ -59,3 +59,41 @@ bun run format   # prettier
 - `scripts/gen-llms.mjs` — llms.txt generator
 
 See `docs/ARCHITECTURE.md` and `docs/CONVENTIONS.md` for the why.
+
+## Skills (for AI agents)
+
+This repo ships task-specific skills in `.agents/skills/`. Each is a folder with
+a `SKILL.md` (YAML frontmatter `name` + `description`, then instructions). They
+are plain markdown and require no installation — any agent reads them directly.
+
+| Skill                 | When to use                                                        |
+| --------------------- | ------------------------------------------------------------------ |
+| `apply-design-system` | Before building or restyling any UI. Tokens, brand, decision flow. |
+| `add-ui-primitive`    | Add a zero-JS `.astro` primitive with `cva` variants.              |
+| `add-island`          | Add an interactive React island wired to nanostores.               |
+| `add-content-doc`     | Add a markdown doc served as HTML + raw markdown.                  |
+| `keep-audit-green`    | Run before claiming done. Lighthouse/a11y checks.                  |
+
+### How agents load these skills
+
+The skills are committed to the repo, so cloning is the only "install" step.
+Wire them into your agent so they are discovered automatically:
+
+- **pi / Claude Code / Cursor / Windsurf / generic agents**: this `AGENTS.md`
+  (and `CLAUDE.md`, which points here) is the entry contract. When a task
+  matches a row above, open the matching `.agents/skills/<name>/SKILL.md` and
+  follow it before writing code.
+- **Claude Code (project skills)**: symlink or copy the folders into the skills
+  directory it scans:
+  ```bash
+  mkdir -p .claude/skills
+  ln -s ../../.agents/skills/* .claude/skills/    # or: cp -r .agents/skills/* .claude/skills/
+  ```
+- **Cursor / Windsurf (rules)**: point your rules file at `.agents/AGENTS.md` so
+  the catalog above is always in context.
+- **Any MCP/agent harness with a skills path**: add `.agents/skills` to the
+  search path; each `SKILL.md` is self-describing via its frontmatter.
+
+References inside a `SKILL.md` are relative to that skill's folder; resolve them
+from there. Skills are the source of truth for how-to; this file is the
+source of truth for the rules.

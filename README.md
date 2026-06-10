@@ -92,6 +92,22 @@ Read [`.agents/AGENTS.md`](.agents/AGENTS.md). It defines the rules that keep th
 audit green: primitives are `.astro`, only islands ship JS, prefer
 `client:visible`, islands read from stores, run the audit before done.
 
+### AI agent skills
+
+Task skills live in [`.agents/skills/`](.agents/skills/): `apply-design-system`,
+`add-ui-primitive`, `add-island`, `add-content-doc`, `keep-audit-green`. They are
+plain markdown, committed to the repo, so there is nothing to install beyond
+cloning. To make an agent discover them automatically:
+
+```bash
+# Claude Code project skills
+mkdir -p .claude/skills && cp -r .agents/skills/* .claude/skills/
+```
+
+For pi, Cursor, Windsurf, or any other harness, point its rules/skills path at
+`.agents/AGENTS.md` (the skill catalog) and `.agents/skills/`. See the
+"Skills (for AI agents)" section in `AGENTS.md` for per-tool wiring.
+
 ## i18n
 
 English (default, no prefix) and Indonesian (`/id/`), configured in
