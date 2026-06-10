@@ -1,5 +1,6 @@
 ---
 import { t, getLocaleFromUrl, getLocalePath } from "@/i18n/translations";
+import { SITE } from "@/lib/site";
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -17,7 +18,7 @@ const navLinks = [
     class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
   >
     <a href={getLocalePath("/", locale)} class="text-xl font-bold text-primary">
-      KCA
+      {SITE.brand}
     </a>
 
     <button

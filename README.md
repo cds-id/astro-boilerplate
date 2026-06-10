@@ -73,6 +73,19 @@ curl -H "Accept: text/markdown" http://localhost:4321/docs/getting-started/
 # Vary: Accept
 ```
 
+## Design system and rebranding
+
+Design is centralized so rebranding never touches component code:
+
+- **Tokens** (colors, fonts): `src/styles/global.css` under `@theme`.
+- **Brand** (name, URL, social, OG image): `src/lib/site.ts` (`SITE.brand`).
+- **Variants**: `src/lib/variants/` (shared `cva` defs).
+- **Copy**: `src/i18n/en.json` and `id.json`.
+
+To rebrand: edit `SITE.brand` and tokens, swap `public/og-default.png` and
+`public/favicon.svg`, update i18n copy. See
+[`.agents/skills/apply-design-system`](.agents/skills/apply-design-system/SKILL.md).
+
 ## Working in this repo
 
 Read [`.agents/AGENTS.md`](.agents/AGENTS.md). It defines the rules that keep the

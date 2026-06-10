@@ -12,6 +12,12 @@ Follow it and the Lighthouse audit stays green for everyone.
 
 ## The rules (non-negotiable)
 
+0. **Before building or restyling any UI, read
+   `.agents/skills/apply-design-system`.** It defines where tokens, brand, and
+   variants live, and the decision flow for every UI change. Design tokens are
+   in `src/styles/global.css` (`@theme`); brand/URLs/social are in
+   `src/lib/site.ts` (`SITE.brand`). Never hardcode a brand name, hex color, or
+   user-facing string in a component.
 1. **Primitives are `.astro` first.** Add UI primitives to `src/components/ui`
    as `.astro` files using `cva`. They ship zero JS. See
    `.agents/skills/add-ui-primitive`.

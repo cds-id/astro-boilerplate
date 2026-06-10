@@ -1,6 +1,6 @@
 {
-  "site.title": "KCA - Company Profile",
-  "site.description": "Welcome to KCA, your trusted partner for innovative solutions.",
+  "site.title": "Acme - Company Profile",
+  "site.description": "A modern Astro starter for building fast, accessible company sites and products.",
   "nav.home": "Home",
   "nav.about": "About",
   "nav.contact": "Contact",
